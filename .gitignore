@@ -1,0 +1,36 @@
+# Unity / Simulator builds & large course binaries
+sim_build/
+references/
+00_course_materials/
+*.x86_64
+*.so
+*.dll
+*.exe
+*.fbx
+
+# ROS 2 / colcon build artifacts
+build/
+install/
+log/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Large media & rosbag2 outputs
+*.mp4
+*.webm
+*.mkv
+*.avi
+*.db3
+*.mcap
+05_rosbag/final_submission_bag/
+05_rosbag/final_submission_bag.bak_*/
+
+# OS / Editor
+.DS_Store
+*.swp
+.vscode/
