@@ -1,0 +1,46 @@
+# Dual-Car Controller & Lap Timer Parameters — Track 4 (Sakhir)
+
+f1tenth_1_controller:
+  ros__parameters:
+    car_id: "f1tenth_1"
+    other_car_id: "f1tenth_2"
+    overtake_enabled: true
+    base_throttle: 0.30
+    min_throttle: 0.16
+    corner_throttle_gain: 0.18
+    lookahead_min: 0.75
+    lookahead_max: 1.45
+    kp_steer: 1.35
+    kd_steer: 0.18
+    ki_steer: 0.0
+    lane_offset: 0.0
+    overtake_trigger_dist: 2.3
+    overtake_offset_m: 0.55
+    emergency_stop_dist: 0.48
+    control_rate_hz: 30.0
+
+f1tenth_2_controller:
+  ros__parameters:
+    car_id: "f1tenth_2"
+    other_car_id: "f1tenth_1"
+    overtake_enabled: false
+    base_throttle: 0.20
+    min_throttle: 0.13
+    corner_throttle_gain: 0.12
+    lookahead_min: 0.80
+    lookahead_max: 1.30
+    kp_steer: 1.25
+    kd_steer: 0.15
+    ki_steer: 0.0
+    lane_offset: 0.15
+    overtake_trigger_dist: 1.2
+    overtake_offset_m: 0.0
+    emergency_stop_dist: 0.45
+    control_rate_hz: 30.0
+
+lap_timer_hud:
+  ros__parameters:
+    cross_radius_m: 1.35
+    min_lap_time_sec: 8.0
+    collision_lidar_thresh_m: 0.14
+    target_clean_laps: 10
