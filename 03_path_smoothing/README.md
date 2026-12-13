@@ -1,14 +1,16 @@
-# 03 — Path Smoothing (`PchipInterpolator` on Track 4)
+# Stage 3: Path Smoothing (`03_path_smoothing/`)
 
 ## Overview
-Smooths `02_path_planning/raw_waypoints.csv` into a continuous, differentiable closed-loop racing line using **PCHIP** (`scipy.interpolate.PchipInterpolator`).
+Applies periodic PCHIP interpolation to `02_path_planning/raw_waypoints.csv` to produce a smooth, curvature-feasible closed-loop racing trajectory (`03_path_smoothing/smoothed_waypoints.csv`, 327 points, `0.492 m` minimum wall clearance).
 
-## Files
-- [`smooth_path.py`](smooth_path.py): Generates `smoothed_waypoints.csv` (`index,x,y,yaw_rad`) and `raw_vs_smoothed.png`.
-- [`visualize_comparison.py`](visualize_comparison.py): Publishes `/global_path_raw` and `/global_path_smoothed` (`nav_msgs/Path`) to RViz2.
+## Key Files
+- `smooth_path.py`: Periodic PCHIP trajectory smoother and clearance verifier.
+- `smoothed_waypoints.csv`: Final smoothed `(x, y)` trajectory for the controller.
+- `raw_vs_smoothed.png`: Comparison plot of raw vs. smoothed waypoints.
+- `view_stage2_3.sh`: One-command RViz2 launcher for `nav2_map_server` + raw/smoothed paths.
 
-## How to Run
+## Run
 ```bash
-cd "/home/admin1/Documents/Drive Simulator Environment Installation"
 python3 03_path_smoothing/smooth_path.py
+bash 03_path_smoothing/view_stage2_3.sh
 ```

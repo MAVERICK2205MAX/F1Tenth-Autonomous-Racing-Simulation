@@ -1,19 +1,13 @@
-# 02 — Global Path Planning (`Track 4`)
+# Stage 2: Global Path Planning (`02_path_planning/`)
 
 ## Overview
-Generates a collision-free global centerline path for **Track 4 (`Track4_F1Tenth.fbx`)** from `01_mapping/maps/track4_map.yaml` + `.pgm`.
+Computes a collision-free, clockwise global waypoint loop around Track 4 starting at `(-3.38, -7.01)` using `01_mapping/maps/track4_map.pgm` and distance-transform clearance refinement.
 
-## Algorithm
-- **Grid Search:** 8-connected **A\*** on the occupancy grid (`plan_global_path.py`).
-- **Wall-Clearance Cost:** Euclidean Distance Transform (`scipy.ndimage.distance_transform_edt`) enforces `--safety` clearance (`0.25 m`) and adds a soft wall-repulsion penalty (`--wall-weight 1.5`).
+## Key Files
+- `raw_waypoints.csv`: 65 ordered clockwise `(x, y)` control waypoints with `>= 0.35 m` wall clearance.
+- `plan_global_path.py`, `visualize_path.py`, `rviz/path_planning.rviz`: Waypoint planning and RViz2 `nav_msgs/Path` visualization.
 
-## Files
-- [`plan_global_path.py`](plan_global_path.py): Generates `raw_waypoints.csv` and `raw_path_preview.png`.
-- [`visualize_path.py`](visualize_path.py): Publishes `/global_path_raw` and `/global_path_raw_markers` to RViz2.
-- [`rviz/path_planning.rviz`](rviz/path_planning.rviz): RViz2 view for `/map`, `/global_path_raw`, and `/global_path_smoothed`.
-
-## How to Run
+## Run
 ```bash
-cd "/home/admin1/Documents/Drive Simulator Environment Installation"
-python3 02_path_planning/plan_global_path.py
+ROS_DOMAIN_ID=0 python3 02_path_planning/visualize_path.py
 ```

@@ -58,13 +58,13 @@ Visualization Manager:
       Color Transformer: FlatColor
       Enabled: true
       Name: LaserScan
-      Size (m): 0.08
+      Size (m): 0.06
       Style: Flat Squares
       Topic:
-        Depth: 5
+        Depth: 10
         Durability Policy: Volatile
         History Policy: Keep Last
-        Reliability Policy: Reliable
+        Reliability Policy: Best Effort
         Value: /autodrive/f1tenth_1/lidar
   Enabled: true
   Global Options:

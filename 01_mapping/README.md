@@ -1,45 +1,15 @@
-# 01 — Mapping (`slam_toolbox` on Track 4)
+# Stage 1: Mapping (`01_mapping/`)
 
 ## Overview
-This module configures `slam_toolbox` (online asynchronous mode) to build a 2D occupancy grid map of **Track 4 (`Track4_F1Tenth.fbx`)** in the AutoDRIVE Simulator.
+Generates the Track 4 occupancy grid map (`track4_map.pgm` / `track4_map.yaml`) at `0.05 m/px` resolution (`origin: [-7.5, -11.5, 0.0]`) in the AutoDRIVE ROS 2 frame (`ros_x = unity_z`, `ros_y = -unity_x`).
 
-## AutoDRIVE TF & Topic Configuration
-In AutoDRIVE, the simulator publishes:
-- **LiDAR topic:** `/autodrive/f1tenth_1/lidar` (`sensor_msgs/msg/LaserScan`, `frame_id: lidar`)
-- **Odometry TF:** `map -> f1tenth_1`
+## Key Files
+- `maps/track4.pgm`, `maps/track4.yaml`: Raw wall occupancy grid rasterized from `Barreras_Collider` in `Track4_F1Tenth.fbx`.
+- `maps/track4_map.pgm`, `maps/track4_map.yaml`: Active closed-loop Track 4 occupancy map (`254` free space, `0` walls, `205` unknown).
+- `launch/slam_mapping.launch.py`, `config/mapper_params_online_async.yaml`, `rviz/slam_mapping.rviz`: `slam_toolbox` online async SLAM configuration on `/autodrive/f1tenth_1/lidar` (`ROS_DOMAIN_ID=0`).
+- `auto_mapper_driver.py`: Autonomous 1-lap mapping driver with wall safety and `save_map.sh` auto-save.
 
-To avoid a frame name collision with AutoDRIVE's `map` frame, `slam_toolbox` is configured in [`config/mapper_params_online_async.yaml`](config/mapper_params_online_async.yaml) with:
-- `odom_frame: map`
-- `map_frame: slam_map`
-- `base_frame: f1tenth_1`
-- `scan_topic: /autodrive/f1tenth_1/lidar`
-
-Resulting TF chain:
-```text
-slam_map -> map -> f1tenth_1 -> lidar
+## Run
+```bash
+ROS_DOMAIN_ID=0 ros2 launch 01_mapping/launch/slam_mapping.launch.py
 ```
-
-## Files
-- [`config/mapper_params_online_async.yaml`](config/mapper_params_online_async.yaml): `slam_toolbox` parameters tuned for AutoDRIVE.
-- [`launch/slam_mapping.launch.py`](launch/slam_mapping.launch.py): Launch file for online asynchronous SLAM.
-- [`save_map.sh`](save_map.sh): Saves the generated map to `maps/track4_map.pgm` and `maps/track4_map.yaml`.
-- `maps/`: Output directory for the saved Track 4 occupancy grid.
-
-## How to Run
-1. **Start AutoDRIVE Simulator** with `Track4_F1Tenth.fbx` loaded.
-2. **Start the AutoDRIVE ROS 2 Bridge & Teleop** (in `~/autodrive_ws`):
-   ```bash
-   source /opt/ros/humble/setup.bash
-   source ~/autodrive_ws/install/setup.bash
-   ros2 launch autodrive_f1tenth simulator_bringup_rviz.launch.py
-   ```
-3. **Launch SLAM Mapping** (from this repo root):
-   ```bash
-   source /opt/ros/humble/setup.bash
-   ros2 launch 01_mapping/launch/slam_mapping.launch.py
-   ```
-4. **Drive slowly** around Track 4 (1–2 full laps) using teleop until the map is clean and closed.
-5. **Save the map**:
-   ```bash
-   ./01_mapping/save_map.sh
-   ```

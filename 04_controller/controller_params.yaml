@@ -1,22 +1,26 @@
 # Dual-Car Controller & Lap Timer Parameters — Track 4 (Sakhir)
+# Tuned for strict 0-collision 10-lap stability + Test 2 fastest lap (throttle_scale)
 
 f1tenth_1_controller:
   ros__parameters:
     car_id: "f1tenth_1"
     other_car_id: "f1tenth_2"
     overtake_enabled: true
-    base_throttle: 0.30
-    min_throttle: 0.16
-    corner_throttle_gain: 0.18
+    base_throttle: 0.14
+    min_throttle: 0.07
+    corner_throttle_gain: 0.06
+    target_speed_straight: 1.65
+    target_speed_corner: 0.95
     lookahead_min: 0.75
-    lookahead_max: 1.45
-    kp_steer: 1.35
-    kd_steer: 0.18
+    lookahead_max: 1.40
+    kp_steer: 1.40
+    kd_steer: 0.20
     ki_steer: 0.0
     lane_offset: 0.0
-    overtake_trigger_dist: 2.3
+    wall_safety_thresh_m: 0.55
+    overtake_trigger_dist: 2.40
     overtake_offset_m: 0.55
-    emergency_stop_dist: 0.48
+    emergency_stop_dist: 0.58
     control_rate_hz: 30.0
 
 f1tenth_2_controller:
@@ -24,18 +28,21 @@ f1tenth_2_controller:
     car_id: "f1tenth_2"
     other_car_id: "f1tenth_1"
     overtake_enabled: false
-    base_throttle: 0.20
-    min_throttle: 0.13
-    corner_throttle_gain: 0.12
+    base_throttle: 0.10
+    min_throttle: 0.06
+    corner_throttle_gain: 0.04
+    target_speed_straight: 1.05
+    target_speed_corner: 0.70
     lookahead_min: 0.80
     lookahead_max: 1.30
-    kp_steer: 1.25
-    kd_steer: 0.15
+    kp_steer: 1.30
+    kd_steer: 0.16
     ki_steer: 0.0
     lane_offset: 0.15
-    overtake_trigger_dist: 1.2
+    wall_safety_thresh_m: 0.55
+    overtake_trigger_dist: 1.40
     overtake_offset_m: 0.0
-    emergency_stop_dist: 0.45
+    emergency_stop_dist: 0.60
     control_rate_hz: 30.0
 
 lap_timer_hud:
