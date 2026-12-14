@@ -11,7 +11,7 @@ Transforms the coarse global waypoints into a $C^1$-continuous, overshoot-free c
 3. **RViz2 Verification (`view_stage2_3.sh`):** Displays the raw vs. smoothed paths over the Track 4 map.
 
 ## Video & Run
-- **Video:** [`06_videos/Track4_Final_Project_Complete.mp4`](../06_videos/Track4_Final_Project_Complete.mp4) (`01:22 – 01:57`)
+- **Video:** [Watch on YouTube (`01:22 – 01:57`)](https://youtu.be/oaNBOavfYBI?t=82)
 ```bash
 python3 03_path_smoothing/smooth_path.py
 bash 03_path_smoothing/view_stage2_3.sh
