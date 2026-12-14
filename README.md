@@ -48,22 +48,24 @@
 
 ## 2. Verified 10-Lap Dual-Car Results
 
-Verified from [`05_rosbag/final_submission_bag/`](05_rosbag/README.md) (`640.66 s`, `202,315` messages, `24` topics) and [`05_rosbag/csv_export/lap_summary.csv`](05_rosbag/csv_export/lap_summary.csv):
+Verified from [`05_rosbag/final_submission_bag/`](05_rosbag/README.md) (`640.66 s`, `202,315` messages, `24` topics) and [`05_rosbag/csv_export/lap_summary.csv`](05_rosbag/csv_export/lap_summary.csv) (`39.94 m` closed-loop Track 4 length):
 
-| Metric | Car 1 (`f1tenth_1`) | Car 2 (`f1tenth_2`) | Combined / Overall |
-| :--- | :---: | :---: | :---: |
-| **Completed Laps** | **`10 / 10`** | **`10 / 10`** | **Both cars finished (`FINISHED - STOPPED`)** |
-| **Fastest Lap** | `47.60 s` (Lap 8) | **`47.12 s`** (Lap 2) | **`47.12 s`** |
-| **Average Speed** | `0.73 m/s` | `0.78 m/s` | **`0.76 m/s`** |
-| **Clean Overtakes** | — | — | **`5`** |
-| **Collisions (Wall / Car-Car)** | `0` | `0` | **`0`** |
+### Dual-Car Summary (Both Vehicles Complete 10 Laps)
 
-### Per-Lap Split Times (seconds)
+| Vehicle | Role | Laps Completed | Fastest Lap | 10-Lap Total Time | Avg Speed (IPS) | Avg Velocity (`vx`, `vy`) / Peak | Fastest-Lap Velocity | Collisions |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| `f1tenth_1` | Dual-Car Racer (`offset = -0.20 m`) | **`10 / 10`** | `47.60 s` (Lap 8) | `534.36 s` | **`0.74 m/s`** | `(|vx|=0.34, |vy|=0.57) m/s` / Peak `1.84 m/s` | `0.84 m/s` | **`0`** |
+| `f1tenth_2` | Dual-Car Racer (`offset = +0.20 m`) | **`10 / 10`** | **`47.12 s`** (Lap 2) | `536.90 s` | **`0.79 m/s`** | `(|vx|=0.37, |vy|=0.61) m/s` / Peak `1.82 m/s` | **`0.85 m/s`** | **`0`** |
+| **Combined** | **5 Clean Overtakes (`FINISHED - STOPPED`)** | **`20 / 20`** | **`47.12 s`** | — | **`0.77 m/s`** | Peak `1.84 m/s` | **`0.85 m/s`** | **`0`** |
 
-| Lap | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Best |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Car 1 (`f1tenth_1`)** | 53.60 | 54.74 | 56.98 | 48.22 | 52.96 | 58.78 | 55.74 | **47.60** | 55.12 | 50.62 | **47.60 s** |
-| **Car 2 (`f1tenth_2`)** | 58.64 | **47.12** | 56.42 | 55.74 | 52.94 | 51.10 | 55.90 | 55.46 | 51.32 | 52.26 | **47.12 s** |
+### Per-Lap Split Times & Lap Velocities (`39.94 m` per lap)
+
+| Vehicle / Metric | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | **Fastest** | **Avg Speed** | **Avg Lap Velocity** | **Collisions** |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **`f1tenth_1` Time (s)** | `53.60` | `54.74` | `56.98` | `48.22` | `52.96` | `58.78` | `55.74` | **`47.60`** | `55.12` | `50.62` | **`47.60 s`** | **`0.74 m/s`** | **`0.75 m/s`** | **`0`** |
+| **`f1tenth_1` Velocity (m/s)** | `0.75` | `0.73` | `0.70` | `0.83` | `0.75` | `0.68` | `0.72` | **`0.84`** | `0.72` | `0.79` | **`0.84 m/s`** | **`0.74 m/s`** | **`0.75 m/s`** | **`0`** |
+| **`f1tenth_2` Time (s)** | `58.64` | **`47.12`** | `56.42` | `55.74` | `52.94` | `51.10` | `55.90` | `55.46` | `51.32` | `52.26` | **`47.12 s`** | **`0.79 m/s`** | **`0.74 m/s`** | **`0`** |
+| **`f1tenth_2` Velocity (m/s)** | `0.68` | **`0.85`** | `0.71` | `0.72` | `0.75` | `0.78` | `0.71` | `0.72` | `0.78` | `0.76` | **`0.85 m/s`** | **`0.79 m/s`** | **`0.74 m/s`** | **`0`** |
 
 ---
 

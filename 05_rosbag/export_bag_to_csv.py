@@ -135,20 +135,47 @@ def export_bag(db_path: str, out_dir: str):
                 else:
                     w.writerow(["t_sec", "data"])
 
-    # Generate lap_summary.csv from final HUD snapshot
+    # Generate lap_summary.csv from final HUD snapshot (with per-lap velocity & car avg speed)
     if last_hud:
+        track_len_m = 39.94
+        avg_spds = {}
+        peak_vels = {}
+        for car_id in ("f1tenth_1", "f1tenth_2"):
+            ips_csv = os.path.join(out_dir, f"autodrive_{car_id}_ips.csv")
+            spds = []
+            if os.path.exists(ips_csv):
+                with open(ips_csv, "r") as rfp:
+                    rows = list(csv.DictReader(rfp))
+                for i in range(1, len(rows)):
+                    dt = float(rows[i]["t_sec"]) - float(rows[i - 1]["t_sec"])
+                    if dt > 0.05:
+                        dx = float(rows[i]["x"]) - float(rows[i - 1]["x"])
+                        dy = float(rows[i]["y"]) - float(rows[i - 1]["y"])
+                        v = math.hypot(dx, dy) / dt
+                        if 0.05 < v < 4.0:
+                            spds.append(v)
+            avg_spds[car_id] = round(sum(spds) / len(spds), 3) if spds else 0.0
+            peak_vels[car_id] = round(max(spds), 3) if spds else 0.0
+
         summary_path = os.path.join(out_dir, "lap_summary.csv")
         with open(summary_path, "w", newline="") as fp:
             w = csv.writer(fp)
-            w.writerow(["car", "lap", "lap_time_sec", "fastest_lap_sec", "collisions", "clean_overtakes"])
+            w.writerow([
+                "car", "lap", "lap_time_sec", "lap_velocity_mps",
+                "car_avg_speed_mps", "car_peak_velocity_mps",
+                "fastest_lap_sec", "collisions", "clean_overtakes",
+            ])
             c1 = last_hud.get("car1", {})
             c2 = last_hud.get("car2", {})
             for car_id, cd in (("f1tenth_1", c1), ("f1tenth_2", c2)):
                 lts = cd.get("lap_times", [])
                 best = min(lts) if lts else ""
                 for idx, lt in enumerate(lts, start=1):
+                    lap_vel = round(track_len_m / lt, 3) if lt > 0 else 0.0
                     w.writerow([
-                        car_id, idx, lt, best,
+                        car_id, idx, lt, lap_vel,
+                        avg_spds[car_id], peak_vels[car_id],
+                        best,
                         last_hud.get("collisions", 0),
                         last_hud.get("clean_overtakes", 0),
                     ])

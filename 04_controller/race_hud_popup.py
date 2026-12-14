@@ -35,6 +35,10 @@ class TerminalRaceMonitor(Node):
         self.cars = {
             "f1tenth_1": {
                 "pos": None,
+                "prev_vel_pos": None,
+                "prev_vel_t": None,
+                "vx": 0.0,
+                "vy": 0.0,
                 "spawn": None,
                 "moved": False,
                 "wall_col": 0,
@@ -49,6 +53,10 @@ class TerminalRaceMonitor(Node):
             },
             "f1tenth_2": {
                 "pos": None,
+                "prev_vel_pos": None,
+                "prev_vel_t": None,
+                "vx": 0.0,
+                "vy": 0.0,
                 "spawn": None,
                 "moved": False,
                 "wall_col": 0,
@@ -102,6 +110,10 @@ class TerminalRaceMonitor(Node):
         c["last_wall_t"] = -10.0
         c["speed_sum"] = 0.0
         c["speed_cnt"] = 0
+        c["prev_vel_pos"] = pos
+        c["prev_vel_t"] = time.monotonic()
+        c["vx"] = 0.0
+        c["vy"] = 0.0
 
     def _on_ips(self, ns: str, msg: Point):
         now = time.monotonic()
@@ -118,6 +130,16 @@ class TerminalRaceMonitor(Node):
 
         if c["spawn"] is None:
             c["spawn"] = p
+        if c["prev_vel_pos"] is not None and c["prev_vel_t"] is not None:
+            dt_v = now - c["prev_vel_t"]
+            if dt_v >= 0.10:
+                c["vx"] = 0.5 * ((p[0] - c["prev_vel_pos"][0]) / dt_v) + 0.5 * c["vx"]
+                c["vy"] = 0.5 * ((p[1] - c["prev_vel_pos"][1]) / dt_v) + 0.5 * c["vy"]
+                c["prev_vel_pos"] = p
+                c["prev_vel_t"] = now
+        else:
+            c["prev_vel_pos"] = p
+            c["prev_vel_t"] = now
         c["pos"] = p
         if not c["moved"] and math.hypot(p[0] - c["spawn"][0], p[1] - c["spawn"][1]) > 0.30:
             c["moved"] = True
@@ -216,11 +238,12 @@ class TerminalRaceMonitor(Node):
         lines = [
             f"================ TRACK 4 DUAL-CAR ({mode_hdr}) ================",
             f"Car 1 | Lap: {c1['lap']:02d}/{self.target_laps:02d} ({c1['current_lap_time']:5.1f}s) | "
-            f"Spd: {c1['speed_mps']:4.2f} (Avg {avg1:4.2f}) m/s | {c1['state']:10s} | Wall Col: {c1['wall_col']} | Best: {b1}",
+            f"Spd: {c1['speed_mps']:4.2f} (Avg {avg1:4.2f}) m/s | Vel: ({c1['vx']:+5.2f},{c1['vy']:+5.2f}) | {c1['state']:10s} | Col: {c1['wall_col']} | Best: {b1}",
             f"Car 2 | Lap: {c2['lap']:02d}/{self.target_laps:02d} ({c2['current_lap_time']:5.1f}s) | "
-            f"Spd: {c2['speed_mps']:4.2f} (Avg {avg2:4.2f}) m/s | {c2['state']:10s} | Wall Col: {c2['wall_col']} | Best: {b2}",
+            f"Spd: {c2['speed_mps']:4.2f} (Avg {avg2:4.2f}) m/s | Vel: ({c2['vx']:+5.2f},{c2['vy']:+5.2f}) | {c2['state']:10s} | Col: {c2['wall_col']} | Best: {b2}",
             "--------------------------------------------------------------------",
             f"Fastest Lap : {fast_str} | Avg Speed: {avg_all:.2f} m/s (C1: {avg1:.2f} | C2: {avg2:.2f})",
+            f"Velocity 2D : C1 ({c1['vx']:+5.2f}, {c1['vy']:+5.2f}) m/s | C2 ({c2['vx']:+5.2f}, {c2['vy']:+5.2f}) m/s",
             f"Collisions  : Total: {total_col} (C1 Wall: {c1['wall_col']} | C2 Wall: {c2['wall_col']} | Car-Car: {self.car_car_col})",
             f"Race Stats  : Dist: {dist_str} | Overtakes: {self.clean_overtakes}",
             f"Rosbag2 Rec : {self.bag_path}",
