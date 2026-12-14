@@ -10,7 +10,7 @@ wrap = lambda a: math.atan2(math.sin(a), math.cos(a))
 clamp = lambda v, lo, hi: max(lo, min(hi, v))
 
 def load_map():
-    base = "/home/admin1/Documents/Drive Simulator Environment Installation"
+    base = "/home/admin1/Desktop/Track4_Complete"
     yp = sorted(glob.glob(base + "/01_mapping/**/*.yaml", recursive=True))[0]
     res, ox, oy, pgm = 0.05, 0.0, 0.0, "track4_map.pgm"
     for line in open(yp):

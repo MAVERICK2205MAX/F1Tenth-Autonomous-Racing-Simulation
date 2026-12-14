@@ -158,7 +158,7 @@ def localize_scan_on_map(map_data, scan):
 class Planned180LidarNode(Node):
     def __init__(self):
         super().__init__("planned_180_lidar")
-        base_dir = "/home/admin1/Documents/Drive Simulator Environment Installation"
+        base_dir = "/home/admin1/Desktop/Track4_Complete"
         self.map_data = load_map_and_path(base_dir)
         self.lock = threading.Lock()
 

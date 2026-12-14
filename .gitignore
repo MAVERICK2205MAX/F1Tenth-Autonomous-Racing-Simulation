@@ -29,6 +29,13 @@ venv/
 *.mcap
 05_rosbag/final_submission_bag/
 05_rosbag/final_submission_bag.bak_*/
+05_rosbag/test2_fastest_bag/
+
+# Unrelated / temporary workspace folders
+final_project/
+Track4_Sim/
+ANTIGRAVITY_INSTRUCTIONS.md
+mono_crash.*.blob
 
 # OS / Editor
 .DS_Store

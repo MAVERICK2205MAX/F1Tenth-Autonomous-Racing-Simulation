@@ -60,11 +60,11 @@ def load_saved_waypoints(csv_path):
 class SingleCarMapTest(Node):
     def __init__(self):
         super().__init__("single_car_map_test")
-        wp_path = "/home/admin1/Documents/Drive Simulator Environment Installation/03_path_smoothing/smoothed_waypoints.csv"
+        wp_path = "/home/admin1/Desktop/Track4_Complete/03_path_smoothing/smoothed_waypoints.csv"
         self.raw_wps = load_saved_waypoints(wp_path)
         if len(self.raw_wps) < 20:
             self.raw_wps = load_saved_waypoints(
-                "/home/admin1/Documents/Drive Simulator Environment Installation/01_mapping/track4_centerline.csv"
+                "/home/admin1/Desktop/Track4_Complete/01_mapping/track4_centerline.csv"
             )
 
         self.wps = list(self.raw_wps)

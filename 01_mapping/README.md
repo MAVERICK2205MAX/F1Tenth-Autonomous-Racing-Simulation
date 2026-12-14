@@ -1,15 +1,19 @@
-# Stage 1: Mapping (`01_mapping/`)
+# Stage 1: Mapping (`01_mapping/`) — 10 Points
 
 ## Overview
-Generates the Track 4 occupancy grid map (`track4_map.pgm` / `track4_map.yaml`) at `0.05 m/px` resolution (`origin: [-7.5, -11.5, 0.0]`) in the AutoDRIVE ROS 2 frame (`ros_x = unity_z`, `ros_y = -unity_x`).
+Generates the Track 4 2D occupancy grid map (`track4_map.pgm` / `track4_map.yaml`) at `0.05 m/pixel` resolution (`origin: [-7.5, -11.5, 0.0]`) in the AutoDRIVE ROS 2 coordinate frame (`ros_x = unity_z`, `ros_y = -unity_x`).
 
-## Key Files
-- `maps/track4.pgm`, `maps/track4.yaml`: Raw wall occupancy grid rasterized from `Barreras_Collider` in `Track4_F1Tenth.fbx`.
-- `maps/track4_map.pgm`, `maps/track4_map.yaml`: Active closed-loop Track 4 occupancy map (`254` free space, `0` walls, `205` unknown).
-- `launch/slam_mapping.launch.py`, `config/mapper_params_online_async.yaml`, `rviz/slam_mapping.rviz`: `slam_toolbox` online async SLAM configuration on `/autodrive/f1tenth_1/lidar` (`ROS_DOMAIN_ID=0`).
-- `auto_mapper_driver.py`: Autonomous 1-lap mapping driver with wall safety and `save_map.sh` auto-save.
+## Method & Pipeline
+1. **Online Async SLAM (`slam_toolbox`):** Configured in `config/mapper_params_online_async.yaml` and launched via `launch/slam_mapping.launch.py` using `/autodrive/f1tenth_1/lidar` and odometry TF on `ROS_DOMAIN_ID=0`.
+2. **Autonomous Exploration (`auto_mapper_driver.py`):** Safely drives 1 full loop around Track 4 with LiDAR wall repulsion while `slam_toolbox` builds the grid, then saves via `save_map.sh`.
+3. **Closed-Loop & Planning Grids:**
+   - `maps/track4.pgm` / `maps/track4.yaml`: Base wall occupancy grid from `Track4_F1Tenth.fbx`.
+   - `maps/track4_map.pgm` / `maps/track4_map.yaml`: Cleaned closed-loop occupancy grid (`254` free, `0` wall, `205` unknown).
+   - `maps/track4_map_closed.pgm`, `maps/track4_planning.pgm`: Inflation-ready maps for Stage 2 planning.
+   - Verification images: `track4_full_map.png`, `track4_walls_check.png`, `track4_centerline_check.png`.
 
-## Run
+## Video & Run
+- **Video:** [`06_videos/Mapping (10 pts).webm`](../06_videos/Mapping%20(10%20pts).webm)
 ```bash
 ROS_DOMAIN_ID=0 ros2 launch 01_mapping/launch/slam_mapping.launch.py
 ```

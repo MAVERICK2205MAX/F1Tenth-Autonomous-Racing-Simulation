@@ -1,7 +1,7 @@
 import csv, glob, os
 import numpy as np
 
-base_dir = "/home/admin1/Documents/Drive Simulator Environment Installation"
+base_dir = "/home/admin1/Desktop/Track4_Complete"
 yp = os.path.join(base_dir, "01_mapping/maps/track4_map.yaml")
 if not os.path.isfile(yp):
     yp = sorted(glob.glob(os.path.join(base_dir, "01_mapping/**/*.yaml"), recursive=True))[0]

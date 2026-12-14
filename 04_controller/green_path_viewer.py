@@ -8,7 +8,7 @@ from rclpy.node import Node
 from geometry_msgs.msg import Point
 from sensor_msgs.msg import Imu, LaserScan
 
-base = "/home/admin1/Documents/Drive Simulator Environment Installation"
+base = "/home/admin1/Desktop/Track4_Complete"
 yp = os.path.join(base, "01_mapping/maps/track4_map.yaml")
 if not os.path.isfile(yp):
     yp = sorted(glob.glob(os.path.join(base, "01_mapping/**/*.yaml"), recursive=True))[0]

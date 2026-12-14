@@ -1,5 +1,5 @@
 import csv, glob, os, subprocess, tkinter as tk
-base = "/home/admin1/Documents/Drive Simulator Environment Installation"
+base = "/home/admin1/Desktop/Track4_Complete"
 bins = sorted(glob.glob(base + "/sim_build/**/*.x86_64", recursive=True), key=os.path.getmtime, reverse=True)
 if bins: subprocess.Popen([bins[0], "-screen-fullscreen", "0", "-screen-width", "860", "-screen-height", "484", "-screen-quality", "Fastest"])
 wps = [(float(r[0]), float(r[1])) for r in list(csv.reader(open(base + "/03_path_smoothing/planned_track4_path.csv")))[1:] if len(r) >= 2]
