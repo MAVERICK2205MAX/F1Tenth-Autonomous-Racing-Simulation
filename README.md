@@ -1,53 +1,148 @@
-# F1TENTH Autonomous Racing Final Project — Track 4 (Dual-Car)
+# F1TENTH Autonomous Racing Simulation — Track 4 Dual-Car (ROS 2 Humble)
 
-- **Student Name:** Islam Qaj Mazarul
-- **Assigned Track:** Group 4 — `Track4_F1Tenth.fbx`
-- **Platform:** Ubuntu 22.04 | ROS 2 Humble | AutoDRIVE Simulator (`ROS_DOMAIN_ID=0`)
+> **FINAL PROJECT VIDEO SUBMISSIONS (`06_videos/`):**  
+> - **Stage 1 — SLAM Mapping (10 pts):** [`06_videos/Mapping (10 pts).webm`](06_videos/Mapping%20(10%20pts).webm)  
+> - **Stages 2 & 3 — Global Path Planning & PCHIP Smoothing (20 pts):** [`06_videos/2 & 3: Global Path Planning & PCHIP Smoothing.webm`](06_videos/2%20%26%203%3A%20Global%20Path%20Planning%20%26%20PCHIP%20Smoothing.webm)  
+> - **Test 1 — 10 Collision-Free Laps:** [`06_videos/10 lap compleate.mkv`](06_videos/10%20lap%20compleate.mkv)  
+> - **Dual-Car 10-Lap Run & Overtaking (Control — 10 pts):** [`06_videos/2 car run same track.webm`](06_videos/2%20car%20run%20same%20track.webm)  
+> *Includes: Full Track 4 SLAM map, EDT + PCHIP smoothed closed-loop path, dual-car (`f1tenth_1` & `f1tenth_2`) 10-lap race (`10/10`), `5` clean overtakes, `0` collisions, and synchronized ROS 2 bag + CSV exports.*
 
-## Repository Structure (40 + 10 pts Rubric)
+---
 
-| Folder | Rubric Points | Description |
-| :--- | :---: | :--- |
-| [`01_mapping/`](01_mapping/README.md) | **10 pts** | `slam_toolbox` launch/config, RViz2 setup, Track 4 `.pgm`/`.yaml` occupancy grid maps, verification plots |
-| [`02_path_planning/`](02_path_planning/README.md) | **10 pts** | EDT wall-clearance global path planner (`plan_global_path.py`), `raw_waypoints.csv`, RViz2 visualization |
-| [`03_path_smoothing/`](03_path_smoothing/README.md) | **10 pts** | Periodic PCHIP spline smoother (`smooth_path.py`), `smoothed_waypoints.csv`, dual-car `track4_dual_path.csv` with clearances |
-| [`04_controller/`](04_controller/README.md) | **10 pts** | Dual-car 50 Hz Smith-predictor Pure Pursuit + feedforward speed + overtaking controller (`car_controller_node.py`) & terminal telemetry |
-| [`05_rosbag/`](05_rosbag/README.md) | **10 pts** | `record_dual_bag.sh` capturing both cars' sensors/commands, `/tf`, `/map`, `/f1tenth_{1,2}/race_status`, `/track4_race_hud` |
-| [`06_videos/`](06_videos/README.md) | **Videos** | Stage 1 Mapping, Stages 2 & 3 Planning/Smoothing, and Test 1 / Test 2 run recordings |
+## Student & Project Information
+- **Course:** Autonomous Vehicles (II PAO 2026)
+- **Student:** ISLAM KAZI MD MAJHARUL | Student ID: `20251588` | GitHub: [`MAVERICK2205MAX`](https://github.com/MAVERICK2205MAX)
+- **Group:** Group 4
+- **Assigned Circuit:** **Track 4** (`Track4_F1Tenth.fbx` / `track4_map.pgm`, `39.94 m` lap length, `0.05 m/px` resolution)
+- **ROS 2 Distribution:** ROS 2 Humble Hawksbill (Ubuntu 22.04 LTS, `ROS_DOMAIN_ID=0`)
+- **Simulator Base:** AutoDRIVE F1TENTH Simulator (`Track4_Sim` + `autodrive_f1tenth` ROS 2 bridge)
 
-## Quick Run Commands
+---
 
-```bash
-# Test 1: 10 Consecutive Collision-Free Laps (records 05_rosbag/final_submission_bag)
-runsim tree
+## Table of Contents
+1. [Algorithm Overview (4-Stage Autonomous Pipeline)](#1-algorithm-overview-4-stage-autonomous-pipeline)
+2. [Verified 10-Lap Dual-Car Results](#2-verified-10-lap-dual-car-results)
+3. [Repository & Code Structure (40 + 10 pts Rubric)](#3-repository--code-structure-40--10-pts-rubric)
+4. [Dual-Car Controller Architecture](#4-dual-car-controller-architecture)
+5. [Execution Instructions (Test 1 & Test 2)](#5-execution-instructions-test-1--test-2)
+6. [ROS 2 Bag Recording, CSV Export & Playback](#6-ros-2-bag-recording-csv-export--playback)
 
-# Test 2: Fastest Lap Run, 10 Laps (records 05_rosbag/test2_fastest_bag)
-runsim tree fast
-```
+---
 
-Both commands launch the Track 4 Unity simulator, AutoDRIVE ROS 2 bridge, `ros2 bag record`, both car controllers (`f1tenth_1`, `f1tenth_2`), and the 1 Hz terminal telemetry showing **Fastest Lap**, **Average Speed**, **Collisions** (C1 Wall / C2 Wall / Car-Car), and **Overtakes**. Press `Ctrl+C` after completion to cleanly stop and finalize the rosbag.
+## 1. Algorithm Overview (4-Stage Autonomous Pipeline)
 
-## Videos & Rosbag Index
+1. **Stage 1 — SLAM Mapping ([`01_mapping/`](01_mapping/README.md)):**
+   - Runs `slam_toolbox` (`online_async`) on `/autodrive/f1tenth_1/lidar` and odometry TF while `auto_mapper_driver.py` explores one full loop around Track 4.
+   - Generates `track4_map.pgm` / `track4_map.yaml` (`0.05 m/px`, `origin: [-7.5, -11.5, 0.0]`) in the AutoDRIVE ROS 2 frame (`ros_x = unity_z`, `ros_y = -unity_x`).
+2. **Stage 2 — Global Path Planning ([`02_path_planning/`](02_path_planning/README.md)):**
+   - Builds an Euclidean Distance Transform (EDT) clearance field over `track4_map.pgm` enforcing `>= 0.35 m` wall clearance and extracts 65 ordered clockwise waypoints (`raw_waypoints.csv`).
+3. **Stage 3 — Periodic PCHIP Smoothing ([`03_path_smoothing/`](03_path_smoothing/README.md)):**
+   - Smooths the coarse waypoints via periodic `PchipInterpolator` (`smoothed_waypoints.csv`, 327 pts) and generates the verified 399-point dual-car closed-loop racing path [`track4_dual_path.csv`](03_path_smoothing/track4_dual_path.csv) (`39.94 m`, `0.100 m` spacing) with precomputed `curvature`, `left_clear`, and `right_clear` (`245/399` wide overtaking points).
+4. **Stage 4 — Lag-Compensated Dual-Car Control ([`04_controller/`](04_controller/README.md)):**
+   - **50 Hz Command-History Smith Predictor:** Compensates the ~215 ms Unity IPS/IMU period and ~150 ms steering servo lag (`acc = 60*th - 2.2*v - 0.8*|st|`, `wheelbase = 0.324 m`).
+   - **Adaptive Pure Pursuit + Yaw-Rate Damping:** Uses speed-scaled lookahead (`0.92–2.05 m`), yaw-rate damping (`0.05`), steering slew-rate clamp (`±0.10`/tick), and LiDAR side-wall guard (`< 0.28 m`).
+   - **Feedforward-Dominant Speed Control:** Combines `2.0 m` curvature preview with gentle PI (`kp = 0.016, ki = 0.008`, `±0.008`/tick slew limit) — `stability` (`0.90–1.90 m/s`) and `fast` (`1.00–2.10 m/s`).
+   - **Anti-Collision & Straightaway Overtaking:** Checks `2.2 m` wall-clearance lookahead (`0.42 m` wall margin fused with live LiDAR), executes `±0.62 m` lateral passes on wide straights, yields single-file in narrow pinches, and enforces a `0.90 m` front emergency brake bubble.
 
-- **Mapping Video (10 pts):** [06_videos/Mapping (10 pts).webm](06_videos/Mapping%20(10%20pts).webm)
-- **Path Planning & PCHIP Smoothing Video (20 pts):** [06_videos/2 & 3: Global Path Planning & PCHIP Smoothing.webm](06_videos/2%20%26%203%3A%20Global%20Path%20Planning%20%26%20PCHIP%20Smoothing.webm)
-- **Test 1 — 10 Collision-Free Laps Video:** [06_videos/10 lap compleate.mkv](06_videos/10%20lap%20compleate.mkv)
-- **Dual-Car 10-Lap Run & Overtaking Video:** [06_videos/2 car run same track.webm](06_videos/2%20car%20run%20same%20track.webm)
-- **Rosbag2 Archives:** `05_rosbag/final_submission_bag/` & `05_rosbag/test2_fastest_bag/` (CSV exports in `05_rosbag/csv_export/`)
+---
 
-## Test Results (`Track4_Sim` Dual-Car — Verified 10-Lap Run)
+## 2. Verified 10-Lap Dual-Car Results
 
-| Metric | Car 1 (`f1tenth_1`) | Car 2 (`f1tenth_2`) | Overall / Combined |
+Verified from [`05_rosbag/final_submission_bag/`](05_rosbag/README.md) (`640.66 s`, `202,315` messages, `24` topics) and [`05_rosbag/csv_export/lap_summary.csv`](05_rosbag/csv_export/lap_summary.csv):
+
+| Metric | Car 1 (`f1tenth_1`) | Car 2 (`f1tenth_2`) | Combined / Overall |
 | :--- | :---: | :---: | :---: |
-| **Completed Laps** | `10 / 10` | `10 / 10` | **Both cars finished (`0` collisions)** |
-| **Best Lap Time** | `47.60 s` (Lap 8) | **`47.12 s`** (Lap 2) | **`47.12 s`** |
+| **Completed Laps** | **`10 / 10`** | **`10 / 10`** | **Both cars finished (`FINISHED - STOPPED`)** |
+| **Fastest Lap** | `47.60 s` (Lap 8) | **`47.12 s`** (Lap 2) | **`47.12 s`** |
 | **Average Speed** | `0.73 m/s` | `0.78 m/s` | **`0.76 m/s`** |
 | **Clean Overtakes** | — | — | **`5`** |
-| **Total Collisions** | `0` | `0` | **`0`** |
+| **Collisions (Wall / Car-Car)** | `0` | `0` | **`0`** |
 
-### Per-Lap Breakdown (seconds)
+### Per-Lap Split Times (seconds)
 
 | Lap | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | Best |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Car 1 (`f1tenth_1`)** | 53.60 | 54.74 | 56.98 | 48.22 | 52.96 | 58.78 | 55.74 | **47.60** | 55.12 | 50.62 | **47.60 s** |
 | **Car 2 (`f1tenth_2`)** | 58.64 | **47.12** | 56.42 | 55.74 | 52.94 | 51.10 | 55.90 | 55.46 | 51.32 | 52.26 | **47.12 s** |
+
+---
+
+## 3. Repository & Code Structure (40 + 10 pts Rubric)
+
+| Folder | Rubric Points | Description |
+| :--- | :---: | :--- |
+| [`01_mapping/`](01_mapping/README.md) | **10 pts** | `slam_toolbox` launch/config, RViz2 setup, Track 4 `.pgm`/`.yaml` occupancy maps, verification plots |
+| [`02_path_planning/`](02_path_planning/README.md) | **10 pts** | EDT wall-clearance global path planner (`plan_global_path.py`), `raw_waypoints.csv`, RViz2 visualization |
+| [`03_path_smoothing/`](03_path_smoothing/README.md) | **10 pts** | Periodic PCHIP spline smoother (`smooth_path.py`), `smoothed_waypoints.csv`, dual-car `track4_dual_path.csv` |
+| [`04_controller/`](04_controller/README.md) | **10 pts** | Dual-car 50 Hz Smith-predictor Pure Pursuit + overtaking controller (`car_controller_node.py`) & terminal telemetry |
+| [`05_rosbag/`](05_rosbag/README.md) | **10 pts** | `record_dual_bag.sh`, `export_bag_to_csv.py`, and all 24 topic CSVs + `lap_summary.csv` in `csv_export/` |
+| [`06_videos/`](06_videos/README.md) | **Videos** | Stage 1 Mapping, Stages 2 & 3 Planning/Smoothing, 10-Lap Stability, and Dual-Car Overtaking videos |
+
+```text
+F1Tenth-Autonomous-Racing-Simulation/
+├── README.md
+├── 01_mapping/                         # Stage 1: SLAM Toolbox & Track 4 maps (10 pts)
+│   ├── auto_mapper_driver.py           # Autonomous 1-lap mapping driver
+│   ├── config/mapper_params_online_async.yaml
+│   ├── launch/slam_mapping.launch.py
+│   └── maps/track4_map.{pgm,yaml}      # Active Track 4 occupancy grid (0.05 m/px)
+├── 02_path_planning/                   # Stage 2: EDT global path planning (10 pts)
+│   ├── plan_global_path.py             # Clockwise collision-free waypoint planner
+│   ├── raw_waypoints.csv               # 65 global control waypoints
+│   └── visualize_path.py               # RViz2 nav_msgs/Path visualizer
+├── 03_path_smoothing/                  # Stage 3: Periodic PCHIP smoothing (10 pts)
+│   ├── smooth_path.py                  # PCHIP spline trajectory smoother
+│   ├── smoothed_waypoints.csv          # 327 smoothed centerline points
+│   ├── track4_dual_path.csv            # 399 dual-car waypoints + curvature + L/R clearance
+│   └── view_stage2_3.sh                # RViz2 stage 2 & 3 comparison launcher
+├── 04_controller/                      # Stage 4: Dual-car controller & HUD (10 pts)
+│   ├── car_controller_node.py          # 50 Hz Smith-predictor Pure Pursuit + overtaking node
+│   ├── race_hud_popup.py               # Clean 1 Hz terminal telemetry (fastest lap, avg speed, col)
+│   ├── dual_car_race.launch.py         # Launches f1tenth_1, f1tenth_2 & terminal monitor
+│   └── run_complete_race.sh            # One-command launcher (Sim + Bridge + Bag + Control)
+├── 05_rosbag/                          # Stage 5: Rosbag2 recording & CSV exports (10 pts)
+│   ├── record_dual_bag.sh              # Records all 24 dual-car, status, HUD & TF topics
+│   ├── export_bag_to_csv.py            # Exports all topics in final_submission_bag to CSV
+│   └── csv_export/                     # 24 topic CSVs + lap_summary.csv (git-tracked)
+└── 06_videos/                          # Stage 6: Submission demonstration videos
+    ├── Mapping (10 pts).webm
+    ├── 2 & 3: Global Path Planning & PCHIP Smoothing.webm
+    ├── 10 lap compleate.mkv
+    └── 2 car run same track.webm
+```
+
+---
+
+## 4. Dual-Car Controller Architecture
+
+- **Shared Controller (1 Codebase, 2 Independent Nodes):** Both cars run [`car_controller_node.py`](04_controller/car_controller_node.py) launched via [`dual_car_race.launch.py`](04_controller/dual_car_race.launch.py) under namespaces `f1tenth_1` (`initial_lane_offset:=-0.20`, `pace_phase:=0.0`) and `f1tenth_2` (`initial_lane_offset:=+0.20`, `pace_phase:=3.14159`).
+- **Terminal Telemetry Monitor ([`race_hud_popup.py`](04_controller/race_hud_popup.py)):** Prints a clean 1 Hz dashboard showing live lap progress (`01/10 -> 10/10`), **Fastest Lap**, **Average Speed** (`Overall`, `C1`, `C2`), **Collisions** (`C1 Wall`, `C2 Wall`, `Car-Car`), **Overtakes**, and active **Rosbag2** path.
+
+---
+
+## 5. Execution Instructions (Test 1 & Test 2)
+
+```bash
+# Test 1 — 10 Collision-Free Laps (stability mode -> 05_rosbag/final_submission_bag)
+runsim tree
+
+# Test 2 — Fastest Lap, 10 Laps (fast mode -> 05_rosbag/test2_fastest_bag)
+runsim tree fast
+```
+
+Both commands cleanly clear port `4567`, start the AutoDRIVE ROS 2 bridge, launch the fullscreen `1920x1080` `Ultra` Track 4 simulator, start `ros2 bag record`, and open the 1 Hz terminal telemetry. Press **`Ctrl + C`** after both cars finish Lap 10 to finalize the rosbag cleanly.
+
+---
+
+## 6. ROS 2 Bag Recording, CSV Export & Playback
+
+All 24 recorded topics are available in CSV format inside [`05_rosbag/csv_export/`](05_rosbag/csv_export/) (including [`lap_summary.csv`](05_rosbag/csv_export/lap_summary.csv), IPS, IMU, LiDAR, wheel encoders, throttle/steering commands, `/f1tenth_{1,2}/race_status`, `/track4_race_hud`, and `/tf`).
+
+```bash
+# Inspect or replay the 10-lap rosbag2 archive
+ros2 bag info 05_rosbag/final_submission_bag
+ros2 bag play 05_rosbag/final_submission_bag
+
+# Re-export all 24 topics to CSV
+python3 05_rosbag/export_bag_to_csv.py
+```
