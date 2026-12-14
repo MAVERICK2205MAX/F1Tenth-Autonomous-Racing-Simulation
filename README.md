@@ -1,11 +1,11 @@
 # F1TENTH Autonomous Racing Simulation — Track 4 Dual-Car (ROS 2 Humble)
 
-> **FINAL PROJECT VIDEO SUBMISSIONS (`06_videos/`):**  
-> - **Stage 1 — SLAM Mapping (10 pts):** [`06_videos/Mapping (10 pts).webm`](06_videos/Mapping%20(10%20pts).webm)  
-> - **Stages 2 & 3 — Global Path Planning & PCHIP Smoothing (20 pts):** [`06_videos/2 & 3: Global Path Planning & PCHIP Smoothing.webm`](06_videos/2%20%26%203%3A%20Global%20Path%20Planning%20%26%20PCHIP%20Smoothing.webm)  
-> - **Test 1 — 10 Collision-Free Laps:** [`06_videos/10 lap compleate.mkv`](06_videos/10%20lap%20compleate.mkv)  
-> - **Dual-Car 10-Lap Run & Overtaking (Control — 10 pts):** [`06_videos/2 car run same track.webm`](06_videos/2%20car%20run%20same%20track.webm)  
-> *Includes: Full Track 4 SLAM map, EDT + PCHIP smoothed closed-loop path, dual-car (`f1tenth_1` & `f1tenth_2`) 10-lap race (`10/10`), `5` clean overtakes, `0` collisions, and synchronized ROS 2 bag + CSV exports.*
+> **FINAL PROJECT VIDEO SUBMISSION (ALL 4 STAGES IN 1 COMBINED VIDEO):**  
+> **[`06_videos/Track4_Final_Project_Complete.mp4`](06_videos/Track4_Final_Project_Complete.mp4)** *(1080p 30fps, `15:58` total — upload to YouTube and paste link here)*  
+> - **`00:00 – 01:22` | Part 1 — Stage 1 SLAM Mapping (10 pts):** `slam_toolbox` autonomous 1-lap mapping of Track 4  
+> - **`01:22 – 01:57` | Part 2 — Stages 2 & 3 Global Path Planning & PCHIP Smoothing (20 pts):** EDT global planner + periodic PCHIP trajectory in RViz2  
+> - **`01:57 – 06:28` | Part 3 — Test 1: 10 Consecutive Collision-Free Laps:** Stability & trajectory-tracking precision evaluation  
+> - **`06:28 – 15:58` | Part 4 — Test 2 / Dual-Car 10-Lap Racing & Overtaking (10 pts):** Both `f1tenth_1` & `f1tenth_2` completing `10/10` laps (`47.12 s` fastest lap, `5` clean overtakes, `0` collisions)
 
 ---
 
@@ -106,11 +106,12 @@ F1Tenth-Autonomous-Racing-Simulation/
 │   ├── record_dual_bag.sh              # Records all 24 dual-car, status, HUD & TF topics
 │   ├── export_bag_to_csv.py            # Exports all topics in final_submission_bag to CSV
 │   └── csv_export/                     # 24 topic CSVs + lap_summary.csv (git-tracked)
-└── 06_videos/                          # Stage 6: Submission demonstration videos
-    ├── Mapping (10 pts).webm
-    ├── 2 & 3: Global Path Planning & PCHIP Smoothing.webm
-    ├── 10 lap compleate.mkv
-    └── 2 car run same track.webm
+└── 06_videos/                          # Stage 6: Single combined submission video + source clips
+    ├── Track4_Final_Project_Complete.mp4  # All 4 parts merged in rubric order (1080p, 15:58)
+    ├── Mapping (10 pts).webm              # Source Part 1 (00:00 - 01:22)
+    ├── 2 & 3: Global Path Planning & PCHIP Smoothing.webm  # Source Part 2 (01:22 - 01:57)
+    ├── 10 lap compleate.mkv               # Source Part 3 (01:57 - 06:28)
+    └── 2 car run same track.webm          # Source Part 4 (06:28 - 15:58)
 ```
 
 ---

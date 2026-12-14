@@ -13,7 +13,7 @@ Generates the Track 4 2D occupancy grid map (`track4_map.pgm` / `track4_map.yaml
    - Verification images: `track4_full_map.png`, `track4_walls_check.png`, `track4_centerline_check.png`.
 
 ## Video & Run
-- **Video:** [`06_videos/Mapping (10 pts).webm`](../06_videos/Mapping%20(10%20pts).webm)
+- **Video:** [`06_videos/Track4_Final_Project_Complete.mp4`](../06_videos/Track4_Final_Project_Complete.mp4) (`00:00 – 01:22`)
 ```bash
 ROS_DOMAIN_ID=0 ros2 launch 01_mapping/launch/slam_mapping.launch.py
 ```
