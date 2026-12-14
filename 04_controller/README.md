@@ -15,7 +15,7 @@ Drives both `f1tenth_1` and `f1tenth_2` simultaneously along the closed-loop Tra
 Prints a clean 1 Hz dashboard showing **Test Mode**, **Car 1 & Car 2 Lap / Speed / State / Best Lap**, **Fastest Lap**, **Average Speed** (Overall, C1, C2), **Collisions** (Total, C1 Wall, C2 Wall, Car-Car), **Overtakes**, and **Rosbag2 Path**.
 
 ## Key Files, Video & Run Commands
-- **Combined Video:** [Watch on YouTube — Test 1 (`01:57`)](https://youtu.be/oaNBOavfYBI?t=117) | [Dual-Car 10-Lap Overtaking (`06:28`)](https://youtu.be/oaNBOavfYBI?t=388)
+- **Combined Video:** [Watch on YouTube — Test 1 (`01:16 – 05:47`)](https://youtu.be/oaNBOavfYBI?t=76) | [Dual-Car 10-Lap Overtaking (`05:47 – 15:16`)](https://youtu.be/oaNBOavfYBI?t=347)
 - `run_complete_race.sh` / `runsim tree`: One-command launcher (Unity Sim + Bridge + Rosbag2 + Dual Controllers + Terminal Telemetry).
 - `dual_car_race.launch.py`: ROS 2 launch file accepting `race_mode`, `target_laps`, and `bag_path`.
 

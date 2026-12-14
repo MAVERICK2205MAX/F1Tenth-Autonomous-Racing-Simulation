@@ -1,12 +1,12 @@
 # F1TENTH Autonomous Racing Simulation — Track 4 Dual-Car (ROS 2 Humble)
 
-> **FINAL PROJECT VIDEO SUBMISSION (ALL 4 STAGES IN 1 COMBINED VIDEO):**  
+> **FINAL PROJECT VIDEO SUBMISSION (ALL 4 STAGES IN 1 COMBINED VIDEO — `15:16`):**  
 > [![Watch on YouTube — F1TENTH Track 4 Autonomous Racing Complete Submission](https://img.youtube.com/vi/oaNBOavfYBI/hqdefault.jpg)](https://youtu.be/oaNBOavfYBI)  
 > **[Watch on YouTube — F1TENTH Track 4 Autonomous Racing Complete Submission](https://youtu.be/oaNBOavfYBI)**  
-> - **[`00:00 – 01:22`](https://youtu.be/oaNBOavfYBI?t=0) | Part 1 — Stage 1 SLAM Mapping (10 pts):** `slam_toolbox` autonomous 1-lap mapping of Track 4  
-> - **[`01:22 – 01:57`](https://youtu.be/oaNBOavfYBI?t=82) | Part 2 — Stages 2 & 3 Global Path Planning & PCHIP Smoothing (20 pts):** EDT global planner + periodic PCHIP trajectory in RViz2  
-> - **[`01:57 – 06:28`](https://youtu.be/oaNBOavfYBI?t=117) | Part 3 — Test 1: 10 Consecutive Collision-Free Laps:** Stability & trajectory-tracking precision evaluation  
-> - **[`06:28 – 15:58`](https://youtu.be/oaNBOavfYBI?t=388) | Part 4 — Test 2 / Dual-Car 10-Lap Racing & Overtaking (10 pts):** Both `f1tenth_1` & `f1tenth_2` completing `10/10` laps (`47.12 s` fastest lap, `5` clean overtakes, `0` collisions)
+> - **[`00:00 – 00:41`](https://youtu.be/oaNBOavfYBI?t=0) | Part 1 — Stage 1 SLAM Mapping (10 pts):** `slam_toolbox` autonomous 1-lap mapping of Track 4  
+> - **[`00:41 – 01:16`](https://youtu.be/oaNBOavfYBI?t=41) | Part 2 — Stages 2 & 3 Global Path Planning & PCHIP Smoothing (20 pts):** EDT global planner + periodic PCHIP trajectory in RViz2  
+> - **[`01:16 – 05:47`](https://youtu.be/oaNBOavfYBI?t=76) | Part 3 — Test 1: 10 Consecutive Collision-Free Laps:** Stability & trajectory-tracking precision evaluation  
+> - **[`05:47 – 15:16`](https://youtu.be/oaNBOavfYBI?t=347) | Part 4 — Test 2 / Dual-Car 10-Lap Racing & Overtaking (10 pts):** Both `f1tenth_1` & `f1tenth_2` completing `10/10` laps (`47.12 s` fastest lap, `5` clean overtakes, `0` collisions)
 
 ---
 
@@ -108,11 +108,11 @@ F1Tenth-Autonomous-Racing-Simulation/
 │   ├── export_bag_to_csv.py            # Exports all topics in final_submission_bag to CSV
 │   └── csv_export/                     # 24 topic CSVs + lap_summary.csv (git-tracked)
 └── 06_videos/                          # Stage 6: Single combined submission video + source clips
-    ├── Track4_Final_Project_Complete.mp4  # All 4 parts merged in rubric order (1080p, 15:58)
-    ├── Mapping (10 pts).webm              # Source Part 1 (00:00 - 01:22)
-    ├── 2 & 3: Global Path Planning & PCHIP Smoothing.webm  # Source Part 2 (01:22 - 01:57)
-    ├── 10 lap compleate.mkv               # Source Part 3 (01:57 - 06:28)
-    └── 2 car run same track.webm          # Source Part 4 (06:28 - 15:58)
+    ├── Track4_Final_Project_Complete.mp4  # Local combined MP4 (YouTube upload: 15:16)
+    ├── Mapping (10 pts).webm              # Source Part 1 (YouTube 00:00 - 00:41)
+    ├── 2 & 3: Global Path Planning & PCHIP Smoothing.webm  # Source Part 2 (YouTube 00:41 - 01:16)
+    ├── 10 lap compleate.mkv               # Source Part 3 (YouTube 01:16 - 05:47)
+    └── 2 car run same track.webm          # Source Part 4 (YouTube 05:47 - 15:16)
 ```
 
 ---

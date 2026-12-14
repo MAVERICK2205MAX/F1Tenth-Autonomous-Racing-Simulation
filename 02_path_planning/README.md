@@ -9,7 +9,7 @@ Computes a collision-free closed-loop global path around Track 4 from the occupa
 3. **RViz2 Visualization (`visualize_path.py`, `rviz/path_planning.rviz`):** Publishes `/planned_path` (`nav_msgs/Path`) over the `nav2_map_server` occupancy grid for inspection.
 
 ## Video & Run
-- **Video:** [Watch on YouTube (`01:22 – 01:57`)](https://youtu.be/oaNBOavfYBI?t=82)
+- **Video:** [Watch on YouTube (`00:41 – 01:16`)](https://youtu.be/oaNBOavfYBI?t=41)
 ```bash
 ROS_DOMAIN_ID=0 python3 02_path_planning/plan_global_path.py
 ROS_DOMAIN_ID=0 python3 02_path_planning/visualize_path.py
