@@ -171,19 +171,19 @@ flowchart LR
 
 ### Total Python Modules (`24` Python files total)
 - **`01_mapping/` (2 files):**
-  - `auto_mapper_driver.py` — Autonomous SLAM exploration driver.
-  - `launch/slam_mapping.launch.py` — SLAM Toolbox mapping launch file.
+  - `auto_mapper_driver.py` **[MAIN]** — Autonomous SLAM exploration driver.
+  - `launch/slam_mapping.launch.py` **[MAIN]** — SLAM Toolbox mapping launch file.
 - **`02_path_planning/` (2 files):**
-  - `plan_global_path.py` — Dijkstra global path planner on occupancy grid.
+  - `plan_global_path.py` **[MAIN]** — Dijkstra global path planner on occupancy grid.
   - `visualize_path.py` — Planned path visualizer (`dijkstra_raw_path.png`).
 - **`03_path_smoothing/` (4 files):**
-  - `plan_path.py`, `plan_track4_path.py`, `smooth_path.py`, `visualize_comparison.py` — PCHIP path smoothing & comparison (`pchip_smoothed_path.png`).
+  - `smooth_path.py` **[MAIN]**, `plan_path.py`, `plan_track4_path.py`, `visualize_comparison.py` — PCHIP path smoothing & comparison (`pchip_smoothed_path.png`).
 - **`04_controller/` (15 files):**
-  - `car_controller_node.py`, `planned_path_follower.py`, `follow_path_lidar.py`, `one_car_test.py`, `planned_180_lidar.py`, `rotate_180.py`, `single_car_map_test.py` — Pure Pursuit + PI speed + LiDAR obstacle avoidance.
+  - `car_controller_node.py` **[MAIN]**, `planned_path_follower.py`, `follow_path_lidar.py`, `one_car_test.py`, `planned_180_lidar.py`, `rotate_180.py`, `single_car_map_test.py` — Pure Pursuit + PI speed + LiDAR obstacle avoidance.
   - `lap_timer_hud.py`, `race_hud_popup.py`, `green_path_viewer.py`, `show_green_path.py`, `dual_teleop.py` — Live telemetry HUD & RViz2 visualization.
-  - `single_car_control.launch.py`, `dual_car_control.launch.py`, `dual_car_race.launch.py` — Launch files.
+  - `single_car_control.launch.py` **[MAIN]**, `dual_car_control.launch.py`, `dual_car_race.launch.py` **[MAIN]** — Launch files.
 - **`05_rosbag/` (1 file):**
-  - `export_bag_to_csv.py` — Exports recorded rosbag2 topics to CSV.
+  - `export_bag_to_csv.py` **[MAIN]** — Exports recorded rosbag2 topics to CSV.
 
 ### Controller & Config File Locations
 - **SLAM Config:** `01_mapping/config/mapper_params_online_async.yaml`
