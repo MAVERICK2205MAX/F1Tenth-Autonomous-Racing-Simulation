@@ -10,6 +10,19 @@
 
 ---
 
+## Assignment — Explanations and Source Code (40 points)
+
+The four required technical sections are indexed directly below. Each section links to its explanation and Python source.
+
+| Required category | Explanation | Code | Source status |
+| :--- | :--- | :--- | :--- |
+| Mapping (10) | [SLAM map representation & processing](01_mapping/README.md) | [`auto_mapper_driver.py`](01_mapping/auto_mapper_driver.py), [`slam_mapping.launch.py`](01_mapping/launch/slam_mapping.launch.py) | Verified (`Track4_Exact.pgm`, `slam_mapping.png`) |
+| Path planning (10) | [Dijkstra global path planner](02_path_planning/README.md) | [`plan_global_path.py`](02_path_planning/plan_global_path.py) | Verified (`raw_waypoints.csv`, `dijkstra_raw_path.png`) |
+| Path smoothing (10) | [PCHIP spline smoothing](03_path_smoothing/README.md) | [`smooth_path.py`](03_path_smoothing/smooth_path.py) | Verified (`smoothed_waypoints.csv`, `pchip_smoothed_path.png`) |
+| Control (10) | [Adaptive Pure Pursuit, PI & LiDAR](04_controller/README.md) | [`car_controller_node.py`](04_controller/car_controller_node.py), [`single_car_control.launch.py`](04_controller/single_car_control.launch.py), [`dual_car_race.launch.py`](04_controller/dual_car_race.launch.py) | Verified (10/10 laps, 0 collisions, rosbag2 recorded) |
+
+---
+
 ## Student & Project Information
 - **Course:** Autonomous Vehicles (II PAO 2026)
 - **Student:** ISLAM KAZI MD MAJHARUL | Student ID: `20251588` | GitHub: [`MAVERICK2205MAX`](https://github.com/MAVERICK2205MAX)
@@ -220,13 +233,3 @@ source ~/autodrive_ws/install/setup.bash
 ros2 launch 04_controller/single_car_control.launch.py
 ```
 
-## Assignment — Explanations and Source Code (40 points)
-
-The four required technical sections are indexed directly below. Each section links to its explanation and Python source.
-
-| Required category | Explanation | Code | Source status |
-| :--- | :--- | :--- | :--- |
-| Mapping (10) | [SLAM map representation & processing](01_mapping/README.md) | [`auto_mapper_driver.py`](01_mapping/auto_mapper_driver.py), [`slam_mapping.launch.py`](01_mapping/launch/slam_mapping.launch.py) | Verified (`Track4_Exact.pgm`, `slam_mapping.png`) |
-| Path planning (10) | [Dijkstra global path planner](02_path_planning/README.md) | [`plan_global_path.py`](02_path_planning/plan_global_path.py) | Verified (`raw_waypoints.csv`, `dijkstra_raw_path.png`) |
-| Path smoothing (10) | [PCHIP spline smoothing](03_path_smoothing/README.md) | [`smooth_path.py`](03_path_smoothing/smooth_path.py) | Verified (`smoothed_waypoints.csv`, `pchip_smoothed_path.png`) |
-| Control (10) | [Adaptive Pure Pursuit, PI & LiDAR](04_controller/README.md) | [`car_controller_node.py`](04_controller/car_controller_node.py), [`single_car_control.launch.py`](04_controller/single_car_control.launch.py), [`dual_car_race.launch.py`](04_controller/dual_car_race.launch.py) | Verified (10/10 laps, 0 collisions, rosbag2 recorded) |
