@@ -200,3 +200,22 @@ flowchart LR
 | Average Lap | 25.32 s |
 | Total Duration | 262.22 s |
 
+
+## How to Run on Another PC
+
+Full setup guide: [`06_setup_and_run/README.md`](06_setup_and_run/README.md)
+
+```bash
+# Terminal 1 — ROS 2 AutoDRIVE Bridge (port 4567)
+source /opt/ros/humble/setup.bash
+source ~/autodrive_ws/install/setup.bash
+ros2 launch autodrive_f1tenth simulator_bringup_headless.launch.py
+
+# Terminal 2 — Track 4 Unity Simulator
+~/Downloads/Track4_Sim/Track4_Sim.x86_64
+
+# Terminal 3 — Controller (wait ~5s after simulator opens)
+source /opt/ros/humble/setup.bash
+source ~/autodrive_ws/install/setup.bash
+ros2 launch 04_controller/single_car_control.launch.py
+```
