@@ -14,3 +14,16 @@ Computes a collision-free closed-loop global path around Track 4 from the occupa
 ROS_DOMAIN_ID=0 python3 02_path_planning/plan_global_path.py
 ROS_DOMAIN_ID=0 python3 02_path_planning/visualize_path.py
 ```
+
+## All Files in `02_path_planning/`
+
+| File | Type | Details |
+| :--- | :--- | :--- |
+| [`plan_global_path.py`](plan_global_path.py) | Python **[MAIN]** | Dijkstra global path planner on inflated occupancy grid |
+| [`visualize_path.py`](visualize_path.py) | Python | Renders planned path over occupancy grid |
+| [`raw_waypoints.csv`](raw_waypoints.csv) | CSV | Raw Dijkstra waypoint coordinates |
+| [`rviz/path_planning.rviz`](rviz/path_planning.rviz) | RViz2 | RViz2 layout for viewing global path |
+| [`dijkstra_raw_path.png`](dijkstra_raw_path.png) | PNG | Planned Dijkstra path visualization |
+
+## Preview
+![Dijkstra Raw Path](dijkstra_raw_path.png)

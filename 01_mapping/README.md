@@ -41,3 +41,7 @@ ROS_DOMAIN_ID=0 ros2 launch 01_mapping/launch/slam_mapping.launch.py
 | [`maps/track4_planning.pgm`](maps/track4_planning.pgm) / [`.yaml`](maps/track4_planning.yaml) | Map | Inflation-ready planning map |
 | [`maps/track4_map_obstacles.pgm`](maps/track4_map_obstacles.pgm) | Map | Obstacle layer occupancy grid |
 | [`maps/track4_map_live.png`](maps/track4_map_live.png) | PNG | Live map capture |
+
+## Preview
+![SLAM Mapping](slam_mapping.png)
+![Track 4 Map](track4_map.png)

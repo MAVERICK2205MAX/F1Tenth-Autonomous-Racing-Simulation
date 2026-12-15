@@ -26,3 +26,26 @@ runsim tree
 # Test 2: Fastest lap (fast mode, 10 laps)
 runsim tree fast
 ```
+
+## All Files in `04_controller/`
+
+| File | Type | Details |
+| :--- | :--- | :--- |
+| [`car_controller_node.py`](car_controller_node.py) | Python **[MAIN]** | Adaptive Pure Pursuit + PI speed + LiDAR safety controller |
+| [`single_car_control.launch.py`](single_car_control.launch.py) | Launch **[MAIN]** | Launches single-car autonomous controller |
+| [`dual_car_race.launch.py`](dual_car_race.launch.py) | Launch **[MAIN]** | Launches dual-car racing & overtaking |
+| [`dual_car_control.launch.py`](dual_car_control.launch.py) | Launch | Dual-car control launch file |
+| [`controller_params.yaml`](controller_params.yaml) | Config | Controller gains, lookahead, and speed limits |
+| [`planned_path_follower.py`](planned_path_follower.py) | Python | Planned path follower node |
+| [`follow_path_lidar.py`](follow_path_lidar.py) | Python | Path follower with LiDAR obstacle avoidance |
+| [`lap_timer_hud.py`](lap_timer_hud.py) | Python | Terminal lap timer & collision tracker |
+| [`race_hud_popup.py`](race_hud_popup.py) | Python | Pop-up telemetry HUD |
+| [`green_path_viewer.py`](green_path_viewer.py) | Python | RViz2 green path marker publisher |
+| [`show_green_path.py`](show_green_path.py) | Python | Green path display helper |
+| [`dual_teleop.py`](dual_teleop.py) | Python | Dual-car manual teleop |
+| [`one_car_test.py`](one_car_test.py) | Python | Single-car test script |
+| [`planned_180_lidar.py`](planned_180_lidar.py) | Python | 180° LiDAR test |
+| [`rotate_180.py`](rotate_180.py) | Python | 180° rotation test |
+| [`single_car_map_test.py`](single_car_map_test.py) | Python | Single-car map verification |
+| [`run_complete_race.sh`](run_complete_race.sh) | Script | Full race runner |
+| [`start_10lap_race.sh`](start_10lap_race.sh) | Script | 10-lap race starter |
