@@ -150,3 +150,57 @@ ros2 bag play 05_rosbag/final_submission_bag
 # Re-export all 24 topics to CSV
 python3 05_rosbag/export_bag_to_csv.py
 ```
+
+
+---
+
+## Vehicle Controller & Project Architecture
+
+### Pipeline Overview
+```mermaid
+flowchart LR
+    A["01_mapping (SLAM Toolbox)"] --> B["02_path_planning (Dijkstra)"]
+    B --> C["03_path_smoothing (PCHIP)"]
+    C --> D["04_controller (Pure Pursuit + PI + LiDAR)"]
+    D --> E["05_rosbag + HUD (10-Lap Telemetry)"]
+```
+
+### Shared Vehicle Controller & Dual-Car Setup
+- **Primary Controller (`04_controller/`):** `car_controller_node.py` + `planned_path_follower.py` + `follow_path_lidar.py`, launched via `single_car_control.launch.py` or `dual_car_control.launch.py` / `dual_car_race.launch.py` (with `dual_teleop.py` for manual override).
+- **Supporting ROS 2 & HUD Nodes:** `lap_timer_hud.py` & `race_hud_popup.py` (lap timer, fastest/average lap, collision tracker & pop-up HUD), `green_path_viewer.py` & `show_green_path.py` (RViz2 planned path markers), `export_bag_to_csv.py` (rosbag2 telemetry exporter).
+
+### Total Python Modules (`24` Python files total)
+- **`01_mapping/` (2 files):**
+  - `auto_mapper_driver.py` — Autonomous SLAM exploration driver.
+  - `launch/slam_mapping.launch.py` — SLAM Toolbox mapping launch file.
+- **`02_path_planning/` (2 files):**
+  - `plan_global_path.py` — Dijkstra global path planner on occupancy grid.
+  - `visualize_path.py` — Planned path visualizer (`dijkstra_raw_path.png`).
+- **`03_path_smoothing/` (4 files):**
+  - `plan_path.py`, `plan_track4_path.py`, `smooth_path.py`, `visualize_comparison.py` — PCHIP path smoothing & comparison (`pchip_smoothed_path.png`).
+- **`04_controller/` (15 files):**
+  - `car_controller_node.py`, `planned_path_follower.py`, `follow_path_lidar.py`, `one_car_test.py`, `planned_180_lidar.py`, `rotate_180.py`, `single_car_map_test.py` — Pure Pursuit + PI speed + LiDAR obstacle avoidance.
+  - `lap_timer_hud.py`, `race_hud_popup.py`, `green_path_viewer.py`, `show_green_path.py`, `dual_teleop.py` — Live telemetry HUD & RViz2 visualization.
+  - `single_car_control.launch.py`, `dual_car_control.launch.py`, `dual_car_race.launch.py` — Launch files.
+- **`05_rosbag/` (1 file):**
+  - `export_bag_to_csv.py` — Exports recorded rosbag2 topics to CSV.
+
+### Controller & Config File Locations
+- **SLAM Config:** `01_mapping/config/mapper_params_online_async.yaml`
+- **Track 4 Map & Metadata:** `01_mapping/maps/track4_planning.yaml`
+- **Single-Car Launch:** `04_controller/single_car_control.launch.py`
+- **Dual-Car Race Launch:** `04_controller/dual_car_race.launch.py`
+
+### 10-Lap Benchmark Summary
+| Metric | Result |
+| :--- | :--- |
+| Total Laps | 10 |
+| Collisions | 0 |
+| Fastest Lap | 24.75 s (Lap 9) |
+| Average Lap | 25.32 s |
+| Total Duration | 262.22 s |
+
+### Stage Outputs (PNG)
+![SLAM Mapping](01_mapping/slam_mapping.png)
+![Dijkstra Raw Path](02_path_planning/dijkstra_raw_path.png)
+![PCHIP Smoothed Path](03_path_smoothing/pchip_smoothed_path.png)
