@@ -1,7 +1,7 @@
 # F1TENTH Autonomous Racing Simulation — Track 4 Dual-Car (ROS 2 Humble)
 
 > **FINAL PROJECT VIDEO SUBMISSION (ALL 4 STAGES IN 1 COMBINED VIDEO — `15:16`):**  
-> [![Watch on YouTube — F1TENTH Track 4 Autonomous Racing Complete Submission](https://img.youtube.com/vi/oaNBOavfYBI/hqdefault.jpg)](https://youtu.be/oaNBOavfYBI)  
+> [![Watch on YouTube — F1TENTH Track 4 Autonomous Racing Complete Submission](https://img.youtube.com/vi/oaNBOavfYBI/maxresdefault.jpg)](https://youtu.be/oaNBOavfYBI)  
 > **[Watch on YouTube — F1TENTH Track 4 Autonomous Racing Complete Submission](https://youtu.be/oaNBOavfYBI)**  
 > - **[`00:00 – 00:41`](https://youtu.be/oaNBOavfYBI?t=0) | Part 1 — Stage 1 SLAM Mapping (10 pts):** `slam_toolbox` autonomous 1-lap mapping of Track 4  
 > - **[`00:41 – 01:16`](https://youtu.be/oaNBOavfYBI?t=41) | Part 2 — Stages 2 & 3 Global Path Planning & PCHIP Smoothing (20 pts):** EDT global planner + periodic PCHIP trajectory in RViz2  
