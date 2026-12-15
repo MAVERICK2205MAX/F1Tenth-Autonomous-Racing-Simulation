@@ -200,7 +200,3 @@ flowchart LR
 | Average Lap | 25.32 s |
 | Total Duration | 262.22 s |
 
-### Stage Outputs (PNG)
-![SLAM Mapping](01_mapping/slam_mapping.png)
-![Dijkstra Raw Path](02_path_planning/dijkstra_raw_path.png)
-![PCHIP Smoothed Path](03_path_smoothing/pchip_smoothed_path.png)
